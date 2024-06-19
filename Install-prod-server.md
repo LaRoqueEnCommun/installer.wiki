@@ -12,7 +12,7 @@ add the following record via the form, and/or check the IP address (here, for a 
 ```
 subdomain	A	10800	00.000.00.000
 ```
-### update the ssh fingerprint for the doe user and the destination domain:
+### update the ssh fingerprint for the local "doe" user and the destination domain:
 ```
 ssh-keygen -f "/home/doe/.ssh/known_hosts" -R "subdomain.yourDomain.foo"
 ```
