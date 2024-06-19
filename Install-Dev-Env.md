@@ -1,5 +1,4 @@
-# Installation notes for a local dev environment, to be deployed
-with capistrano
+# Installation notes for a local dev environment, to be deployed with capistrano
 
 ## Preliminary comments
 
