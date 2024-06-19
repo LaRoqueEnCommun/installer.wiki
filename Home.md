@@ -56,6 +56,7 @@ sudo apt install python3.13
 ```
 
 # SETUP DEPLOYMENT WITH CAPISTRANO
+
 - [ ] IMPORTANT: should prefer rbenv to other ruby version managers, in order to be able to use the right version through `.ruby-version`, but the guidelines, so far, have only bee tested with rvm (bottom-line: keep rvm until you can shift to rbenv)
 
 - [ ] run `rvm install "ruby-3.1.4"` (where 3.1.4 is the same as in `.ruby-version`), then `rvm use ".ruby-version"`
