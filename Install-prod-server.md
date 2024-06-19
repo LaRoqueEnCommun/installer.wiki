@@ -55,6 +55,20 @@ ssh-copy-id -i ~/.ssh/id_rsa.pub ubuntu@subdomain.yourDomain.foo
 ```
 ssh ubuntu@subdomain.yourDomain.foo
 ```
+### manage repositories 
+ - clone your fork
+ - add the upstream main repo
+ - fetch the tags
+ - checkout the latest stable version on a new branch
+```
+git clone git@github.com:LaRoqueEnCommun/installer.git;cd installer
+git remote add upstream git@github.com:consuldemocracy/installer.git
+git fetch upstream --tags
+git checkout 2.1.1 -b stable
+```
+
+## Go through the [README](https://github.com/LaRoqueEnCommun/installer)
+(except the cloning stage)
 
 ### Update the IP addr in config files (group_vars/all, hosts, )
 
