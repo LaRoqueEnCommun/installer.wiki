@@ -18,68 +18,75 @@ https://docs.consuldemocracy.org/tech_docs/introduction-1/local_installation
 - run `rvm install "ruby-3.1.4"` (where 3.1.4 is the same as in `.ruby-version`), then `rvm use ".ruby-version"`
 
 ## step by step
-#1: OK
+### Step #1: OK
 
-==========================
-# 2: Install the Ruby version manager:
+### Step #2: Install the Ruby version manager:
 Installing rbenv with apt seems not to be enough: the version expected by
 consudemocracy can not be found. Hence the following actions:
 
-## install homebrew -- OBSOLETE DO *NOT* USE BREW (CONFLICTS WITH APT)
+- [ ] install homebrew -- OBSOLETE DO *NOT* USE BREW (CONFLICTS WITH APT)
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-## update the PATH var with brew -- OBSOLETE DO *NOT* USE BREW (CONFLICTS WITH APT)
+- [ ] update the PATH var with brew -- OBSOLETE DO *NOT* USE BREW (CONFLICTS WITH APT)
 (echo; echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"') >> /home/prost/.bashrc
     eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
     
-## Install Homebrew's dependencies:  -- OBSOLETE DO *NOT* USE BREW (CONFLICTS WITH APT)
+- [ ] Install Homebrew's dependencies:  -- OBSOLETE DO *NOT* USE BREW (CONFLICTS WITH APT)
 sudo apt-get install build-essential
 
-## install recommanded GCC: OBSOLETE: USE APT
+- [ ] install recommanded GCC: OBSOLETE: USE APT
 brew install gcc
 
-## install rbenv (the actual ruby version manager): OBSOLETE: USE APT
+- [ ] install rbenv (the actual ruby version manager): OBSOLETE: USE APT
 brew install rbenv
 brew upgrade rbenv
 
-## add rbenv to the PATH:
+- [ ] add rbenv to the PATH:
 echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
 echo 'eval "$(rbenv init -)"' >> ~/.bashrc
 exec $SHELL
 
-===========================
-# 3-4: OK
+### Steps #3-4: OK
 
-===========================
-# 5: install the required gems using Bundler:
+### Step #5: install the required gems using Bundler:
 
-## FAIL: missing PostgreSQL client library
-## Fix:
-## install libpq or postgresql client package like so:
+* ERROR case: missing PostgreSQL client library
+ * Fix: install libpq or postgresql client package like so:
+```
 sudo apt install libpq-dev
-## then run again:
+```
+
+ * then run again:
+```
 bundle
+```
 
-## FAIL: CMake required
-## Fix:
+* ERROR case: CMake required
+ * Fix:
+```
 sudo apt install cmake
+```
 
-(## also installed, but not sure it's required:
+also installed, but not sure it's required:
+```
 sudo apt install ruby-rugged
-)
+```
 
-## FAIL: not sure why...
-## Seems to be a problem related to libgit2 and OpenSSL.
-## lib-git2-28 was already installed. Installed lib-git2-deb, but still fails.
+* ERROR case: not sure why...
+Seems to be a problem related to libgit2 and OpenSSL.
+lib-git2-28 was already installed. Installed lib-git2-deb, but still fails.
 
-=========
-- brew uninstall rbenv
-- remove rbenv from the PATH in .bashrc
-- install rvm : https://rvm.io/rvm/install and https://github.com/rvm/ubuntu_rvm
+* In case some libraries were installed with homebrew on Ubuntu:
+```
+brew uninstall rbenv
+remove rbenv from the PATH in .bashrc
+```
+Then install rvm : 
+```
+https://rvm.io/rvm/install and https://github.com/rvm/ubuntu_rvm
+```
 
-=================
-=================
-CLONE CUSTOM FORK TO DIFFERENT LOCAL DESTINATION FOR FRESH INSTALL (with
+## CLONE CUSTOM FORK TO DIFFERENT LOCAL DESTINATION FOR FRESH INSTALL (with
 clean DB)
 
 - [ ] Prerequisite: make sure that the correct version of ruby is used (rvm
@@ -98,4 +105,3 @@ git push origin stable
 
 - [ ] deploy:
 ./deploy-capistrano.sh
-============ EOF
