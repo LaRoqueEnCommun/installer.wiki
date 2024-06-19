@@ -34,7 +34,7 @@ echo '/mnt/2Gbfile.swap swap swap defaults 0 0' | sudo tee -a /etc/fstab
 ```
 cat /proc/swaps
 ```
-### install python3.13 on the remote server:
+### install python 3.13 on the remote server:
 ```
 sudo add-apt-repository ppa:deadsnakes/ppa
 sudo apt update
