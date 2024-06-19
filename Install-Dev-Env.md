@@ -104,4 +104,6 @@ git commit -a -m "Add sample text to homepage"
 git push origin stable
 
 - [ ] deploy:
+```
 ./deploy-capistrano.sh
+```
