@@ -1,5 +1,7 @@
 # Installation notes for a remote prod server
 
+To complement the installer's [README](https://github.com/LaRoqueEnCommun/installer)
+
 ## Setup a new remote production server (e.g. on Gandi.net)
 
 Server config:
@@ -16,6 +18,7 @@ subdomain	A	10800	00.000.00.000
 ### on the remote host:
 ```
 sudo apt update
+sudo apt upgrade -y
 ```
 
 ### on the remote host: create and setup a 2Gb swap file:
