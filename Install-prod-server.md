@@ -12,6 +12,27 @@ add the following record via the form, and/or check the IP address (here, for a 
 ```
 subdomain	A	10800	00.000.00.000
 ```
+
+### on the remote host: create and setup a 2Gb swap file:
+ - [ ] create the file:
+```
+sudo dd if=/dev/zero of=/mnt/2Gbfile.swap bs=1024 count=2097152
+sudo chmod 600 /mnt/2Gbfile.swap
+sudo mkswap /mnt/2Gbfile.swap
+sudo swapon /mnt/2Gbfile.swap
+echo '/mnt/2Gbfile.swap swap swap defaults 0 0' | sudo tee -a /etc/fstab
+```
+ - [ ] verification:
+```
+cat /proc/swaps
+```
+### install python3.13 on the remote server:
+```
+sudo add-apt-repository ppa:deadsnakes/ppa
+sudo apt update
+sudo apt install python3.13
+```
+
 ### update the local ssh fingerprint (user: "doe") for the remote server:
 ```
 ssh-keygen -f "/home/doe/.ssh/known_hosts" -R "subdomain.yourDomain.foo"
@@ -41,26 +62,7 @@ domain: subdomain.yourDomain.foo
 ```
 letsencrypt_email: "contact@yourDomain.foo"
 ```
-### create installer/hosts file with:
+### create installer/hosts file with the line:
 ```
 00.000.00.000 ansible_user=ubuntu ansible_ssh_extra_args='-o StrictHostKeyChecking=no' ansible_port=22
-```
-### on the remote host: create and setup a 2Gb swap file:
- - [ ] create the file:
-```
-sudo dd if=/dev/zero of=/mnt/2Gbfile.swap bs=1024 count=2097152
-sudo chmod 600 /mnt/2Gbfile.swap
-sudo mkswap /mnt/2Gbfile.swap
-sudo swapon /mnt/2Gbfile.swap
-echo '/mnt/2Gbfile.swap swap swap defaults 0 0' | sudo tee -a /etc/fstab
-```
- - [ ] verification:
-```
-cat /proc/swaps
-```
-### install python3.13 on the remote server:
-```
-sudo add-apt-repository ppa:deadsnakes/ppa
-sudo apt update
-sudo apt install python3.13
 ```
