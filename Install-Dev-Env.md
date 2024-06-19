@@ -13,9 +13,9 @@ https://docs.consuldemocracy.org/tech_docs/introduction-1/local_installation/ubu
 https://docs.consuldemocracy.org/tech_docs/introduction-1/local_installation
 ```
 
-- IMPORTANT: should prefer rbenv to other ruby version managers, in order to be able to use the right version through `.ruby-version`, but the guidelines, so far, have only bee tested with rvm (bottom-line: keep rvm until you can shift to rbenv)
+- IMPORTANT: should prefer rbenv to other ruby version managers, in order to be able to use the right version through `.ruby-version`, but the guidelines, so far, have only bee tested with rvm (bottom-line: keep rvm until the shift to rbenv is supported)
 
-- run `rvm install "ruby-3.1.4"` (where 3.1.4 is the same as in `.ruby-version`), then `rvm use ".ruby-version"`
+- Check the multiple related [Q/A](https://github.com/consuldemocracy/consuldemocracy/discussions/categories/q-a) and issues on github
 
 ## step by step
 ### Step #1: OK
