@@ -12,9 +12,19 @@ add the following record via the form, and/or check the IP address (here, for a 
 ```
 subdomain	A	10800	00.000.00.000
 ```
-### update the ssh fingerprint for the local "doe" user and the destination domain:
+### update the local ssh fingerprint (user: "doe") for the remote server:
 ```
 ssh-keygen -f "/home/doe/.ssh/known_hosts" -R "subdomain.yourDomain.foo"
+```
+
+### copy the public ssh key to the remote server (my user is 'ubuntu' instead of 'root'):
+```
+ssh-copy-id -i ~/.ssh/id_rsa.pub ubuntu@subdomain.yourDomain.foo
+```
+
+### confirm root access for the user:
+```
+ssh ubuntu@subdomain.yourDomain.foo
 ```
 
 ### Update the IP addr in config files (group_vars/all, hosts, )
