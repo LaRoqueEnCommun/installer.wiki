@@ -1,5 +1,9 @@
 Welcome to the installer wiki!
 
+* Installation notes for a remote prod server with deployment with capistrano
+* Installation notes for a local dev env to be deployed with capistrano
+
+
 # Setup a new remote production server (e.g. on Gandi.net)
 
 Server config:
