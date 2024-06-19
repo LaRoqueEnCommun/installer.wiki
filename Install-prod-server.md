@@ -13,6 +13,11 @@ add the following record via the form, and/or check the IP address (here, for a 
 subdomain	A	10800	00.000.00.000
 ```
 
+### on the remote host:
+```
+sudo apt update
+```
+
 ### on the remote host: create and setup a 2Gb swap file:
  - [ ] create the file:
 ```
